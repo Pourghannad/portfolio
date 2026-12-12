@@ -229,18 +229,29 @@
     @media(max-width:700px) {
       .bios-shell {
         width: min(90vw, 540px, calc(100vw - 16px));
-        height: min(calc(100dvh - 16px), 760px);
+        height: min(calc(100dvh - 24px), 760px);
         min-height: 0;
         max-width: calc(100vw - 16px);
         max-height: calc(100dvh - 16px);
-        padding: 3px
+        padding: 2px;
+        border-width: 1px
+      }
+
+      .bios-shell::before { inset: 2px; border-width: 1px }
+
+      .bios-title {
+        flex: 0 0 auto;
+        min-height: 30px;
+        padding: 4px 2px;
+        border-bottom-width: 1px
       }
 
       .bios-panel {
         grid-template-columns: 1fr;
         grid-template-rows: minmax(0, 1fr) auto;
         overflow: hidden;
-        min-height: 0
+        min-height: 0;
+        border: 0
       }
 
       .project-pane {
@@ -250,8 +261,10 @@
         flex-direction: column
       }
 
+      .pane-heading { flex: 0 0 auto; border-bottom-width: 1px }
+
       .help-pane {
-        border-top: 2px solid var(--bios-white);
+        border-top: 1px solid var(--bios-white);
         max-height: 180px;
         min-height: 0
       }
@@ -287,7 +300,8 @@
       .bios-footer {
         min-height: 32px;
         font-size: clamp(15px, 3.8vw, 19px);
-        padding: 2px 6px
+        padding: 2px 6px;
+        border-top-width: 1px
       }
     }
 
@@ -1663,7 +1677,7 @@
       },
     ];
 
-    const groups = [['Featured Projects', 'all'], ['Websites', 'website'], ['Progressive Web Apps', 'pwa'], ['Open Source', 'open-source']]; let group = 'all', selected = -1, items = [];
+    const groups = [['All Projects', 'all'], ['Websites', 'website'], ['Progressive Web Apps', 'pwa'], ['Open Source', 'open-source']]; let group = 'all', selected = -1, items = [];
     const $ = s => document.querySelector(s);
     function render() { items = group === 'all' ? portfolio : portfolio.filter(p => p.type === group); selected = Math.min(selected, items.length - 1); $('#groups').innerHTML = groups.map(([label, filter]) => `<button class="menu-item ${group === filter ? 'selected' : ''}" data-group="${filter}"><span>▶</span>${label}<b>${group === filter ? '[Selected]' : ''}</b></button>`).join(''); $('#projects').innerHTML = items.map((p, i) => `<button class="project-row ${i === selected ? 'selected' : ''}" data-index="${i}"><span>◆ ${p.name}</span><em>${p.createdAt}</em></button>`).join(''); const p = items[selected]; $('#help-title').textContent = p?.name || ''; $('#preview').src = p?.images?.[0] ? p.images[0].replace(/^\.\//, '/') : ''; $('#preview').style.display = p?.images?.[0] ? 'block' : 'none'; document.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { group = b.dataset.group; selected = -1; render() }); document.querySelectorAll('[data-index]').forEach(b => b.onclick = () => { selected = +b.dataset.index; render() }); const preview = $('#preview'); preview.onclick = () => { if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }; preview.tabIndex = p?.images?.[0] ? 0 : -1 }
     function focusSelected() { const el = document.querySelector(`[data-index=\"${selected}\"]`); if (el) el.focus({ preventScroll: true }) } function keepSelectedVisible(el) { const list = $('#projects'); if (!el || !list) return; requestAnimationFrame(() => { const listRect = list.getBoundingClientRect(); const itemRect = el.getBoundingClientRect(); const listCenter = listRect.top + list.clientHeight / 2; const itemCenter = itemRect.top + itemRect.height / 2; list.scrollTop += itemCenter - listCenter; }); } function move(n) { if (selected < 0) selected = n > 0 ? 0 : items.length - 1; else selected = Math.max(0, Math.min(items.length - 1, selected + n)); render(); const el = document.querySelector(`[data-index=\"${selected}\"]`); keepSelectedVisible(el); el?.focus({ preventScroll: true }) } document.addEventListener('keydown', e => { if (e.key === 'ArrowDown') move(1); if (e.key === 'ArrowUp') move(-1); if (e.key === 'Enter') { const p = items[selected]; if (p?.link) window.open(p.link, '_blank', 'noopener,noreferrer'); else if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }; if (e.key === 'Escape') location.href = 'https://pourghannad.ir' }); render();

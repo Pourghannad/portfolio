@@ -1,1357 +1,1673 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MohammadHasan Pourghannad - Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323:wght@400;700&family=Syne:wght@400;800&display=block" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0000aa}body{font:16px/1.35 'VT323','Courier New',Courier,monospace;color:#ffff55}.bios-shell{width:min(800px,calc(100vw - 32px));height:clamp(200px,calc(100vh - 32px),400px);overflow:hidden;margin:auto;position:absolute;inset:0}.bios-title{text-align:center;color:#fff;height:34px;padding:5px;border:2px solid #fff;border-bottom:0}.bios-panel{border:2px solid #fff;display:grid;grid-template-columns:1.55fr 1fr;height:calc(100% - 74px);min-height:0}.project-pane{border-right:2px solid #fff;min-height:0;overflow:hidden}.pane-heading{color:#fff;text-align:center;border-bottom:1px solid #fff;padding:6px}.menu-item,.project-row{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}.menu-item{display:flex;width:100%;text-align:left;padding:7px 18px;gap:12px}.menu-item b{margin-left:auto;color:#fff;font-weight:normal}.menu-item:hover,.menu-item:focus-visible,.menu-item.selected,.project-row:hover,.project-row:focus-visible,.project-row.selected{background:#aa0000;color:#fff;outline:0}.project-list{border-top:1px solid #fff;margin-top:12px;padding:8px;overflow-y:auto;max-height:calc(100% - 220px)}.project-row{display:flex;width:100%;justify-content:space-between;text-align:left;padding:4px 8px}.project-row em{font-style:normal;color:#fff}.help-pane{padding-bottom:20px;overflow:auto}.help-pane h3,.help-pane p{padding:0 18px}.help-pane h3{color:#fff}.help-pane .muted{margin-top:30px}.help-pane img{display:block;width:calc(100% - 36px);max-height:120px;object-fit:cover;margin:25px 18px;border:2px solid #fff}.bios-footer{border:2px solid #fff;border-top:0;color:#fff;padding:6px 12px;display:flex;justify-content:space-between;gap:15px;height:40px;text-align:center}.bios-footer span{flex:1}@media(max-width:700px){.bios-panel{grid-template-columns:1fr;overflow:auto}.project-pane{border-right:0}.help-pane{border-top:2px solid #fff}.bios-footer{display:block;height:40px;font-size:12px}.bios-footer span{display:block}.bios-shell{font-size:13px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MohammadHasan Pourghannad - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323:wght@400;700&family=Syne:wght@400;800&display=block"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bios-blue: #0000aa;
+      --bios-yellow: #ffff55;
+      --bios-red: #aa0000;
+      --bios-white: #fff
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+      background: var(--bios-blue)
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bios-blue);
+      color: var(--bios-white);
+      font-family: 'HG Dot Mincho', 'VT323', 'Courier New', Courier, monospace;
+      user-select: none;
+      -webkit-text-size-adjust: 100%
+    }
+
+    .bios-shell {
+      width: min(800px, calc(100vw - 32px));
+      height: clamp(200px, calc(100vh - 32px), 400px);
+      background: var(--bios-blue);
+      border: 2px solid var(--bios-white);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative
+    }
+
+    .bios-shell::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 2px solid var(--bios-white);
+      pointer-events: none
+    }
+
+    .bios-title {
+      z-index: 1;
+      text-align: center;
+      color: var(--bios-white);
+      font-size: clamp(14px, 2.5vw, 22px);
+      line-height: 1.2;
+      padding: 4px 0;
+      border: 0;
+      border-bottom: 2px solid var(--bios-white);
+      letter-spacing: .5px;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .bios-panel {
+      z-index: 1;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      border: 0;
+      overflow: hidden
+    }
+
+    .project-pane {
+      border-right: 2px solid var(--bios-white);
+      min-height: 0;
+      overflow: hidden
+    }
+
+    .pane-heading {
+      color: var(--bios-white);
+      text-align: center;
+      font-size: clamp(14px, 2.5vw, 20px);
+      border-bottom: 2px solid var(--bios-white);
+      padding: 4px 2px;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .menu-item,
+    .project-row {
+      font: inherit;
+      color: var(--bios-yellow);
+      background: transparent;
+      border: 0;
+      cursor: pointer
+    }
+
+    .menu-item {
+      display: flex;
+      width: 95%;
+      min-height: 26px;
+      line-height: 26px;
+      text-align: left;
+      padding: 0 8px;
+      gap: 8px;
+      margin: auto;
+      font-size: clamp(14px, 2.5vw, 20px)
+    }
+
+    .menu-item span {
+      color: inherit
+    }
+
+    .menu-item b {
+      margin-left: auto;
+      color: var(--bios-white);
+      font-weight: 400
+    }
+
+    .menu-item:hover,
+    .menu-item:focus-visible,
+    .menu-item.selected,
+    .project-row:hover,
+    .project-row:focus-visible,
+    .project-row.selected {
+      background: var(--bios-red);
+      color: var(--bios-white);
+      outline: 0
+    }
+
+    .project-list {
+      border-top: 2px solid var(--bios-white);
+      margin-top: 8px;
+      padding: 6px 4px;
+      overflow-y: auto;
+      max-height: calc(100% - 142px)
+    }
+
+    .project-row {
+      display: flex;
+      width: 100%;
+      min-height: 26px;
+      line-height: 26px;
+      justify-content: space-between;
+      text-align: left;
+      padding: 0 6px;
+      font-size: clamp(14px, 2.5vw, 19px);
+      gap: 8px
+    }
+
+    .project-row em {
+      font-style: normal;
+      color: var(--bios-white)
+    }
+
+    .help-pane {
+      padding-bottom: 12px;
+      overflow: auto
+    }
+
+    .help-pane h3,
+    .help-pane p {
+      padding: 0 12px
+    }
+
+    .help-pane h3 {
+      color: var(--bios-white);
+      font-size: clamp(16px, 2.5vw, 20px)
+    }
+
+    .help-pane .muted {
+      margin-top: 20px
+    }
+
+    .help-pane img {
+      display: block;
+      width: calc(100% - 24px);
+      max-height: 120px;
+      object-fit: cover;
+      margin: 18px 12px;
+      border: 2px solid var(--bios-white);
+      cursor: pointer
+    }
+
+    .help-pane img:focus-visible {
+      outline: 2px solid var(--bios-yellow);
+      outline-offset: 2px
+    }
+
+    .bios-footer {
+      z-index: 1;
+      border: 0;
+      border-top: 2px solid var(--bios-white);
+      color: var(--bios-white);
+      padding: 4px 8px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      min-height: 34px;
+      font-size: clamp(14px, 2.5vw, 18px);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .bios-footer span {
+      flex: 0 1 auto
+    }
+
+    @media(max-width:700px) {
+      .bios-shell {
+        width: min(90vw, 540px, calc(100vw - 16px));
+        height: min(calc(100dvh - 16px), 760px);
+        min-height: 0;
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+        padding: 3px
+      }
+
+      .bios-panel {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        overflow: hidden;
+        min-height: 0
+      }
+
+      .project-pane {
+        border-right: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column
+      }
+
+      .help-pane {
+        border-top: 2px solid var(--bios-white);
+        max-height: 180px;
+        min-height: 0
+      }
+
+      .project-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        overscroll-behavior: contain
+      }
+
+      .bios-title {
+        font-size: clamp(16px, 4.4vw, 23px);
+        padding: 3px 2px
+      }
+
+      .pane-heading {
+        font-size: clamp(16px, 4vw, 21px)
+      }
+
+      .menu-item,
+      .project-row {
+        font-size: clamp(16px, 4vw, 21px);
+        min-height: 28px;
+        line-height: 28px;
+        min-width: 0
+      }
+
+      .project-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+      .project-row em { flex: 0 0 auto }
+
+      .bios-footer {
+        min-height: 32px;
+        font-size: clamp(15px, 3.8vw, 19px);
+        padding: 2px 6px
+      }
+    }
+
+    @media(max-height:430px) {
+      .bios-title {
+        font-size: 15px;
+        padding: 1px 2px
+      }
+
+      .pane-heading {
+        padding: 2px
+      }
+
+      .bios-footer {
+        font-size: 13px;
+        padding: 1px 6px
+      }
+
+      .menu-item,
+      .project-row {
+        font-size: 15px;
+        min-height: 24px;
+        line-height: 24px
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main class="bios-shell">
-<header class="bios-title">MohammadHasan Pourghannad - 1997</header>
-<section class="bios-panel">
-<div class="project-pane"><div class="pane-heading">Portfolio Configuration</div><div id="groups"></div><div class="project-list" id="projects"></div></div>
-<aside class="help-pane"><div class="pane-heading">Item Help</div><h3 id="help-title"></h3><p>Press Enter to open project</p><p class="muted">Menu Level　▶</p><img id="preview" alt=""></aside>
-</section>
-<footer class="bios-footer"><span>↑ ↓ ← →　·　Tab : Select</span></footer>
-</main>
-<script>
-const portfolio = [
-  {
-    name: "SoundCloud Taste Matching",
-    type: "website",
-    development: "Pourghannad",
-    technology: ["VanillaJs", "PHP", "Ai Code"],
-    description: "",
-    createdAt: "2026",
-    link: "https://1i0.ir/s",
-    images: ["./img/sc-tm-1.png"],
-  },
-  {
-    name: "Supermarket (Beta)",
-    type: "website",
-    development: "Pourghannad",
-    technology: ["React", "PHP", "Ai Code"],
-    description: "",
-    createdAt: "2026",
-    link: "https://pourghannad.github.io/supermarket/",
-    images: ["./img/supermarket-1.png"],
-  },
-  {
-    name: "5Shape (Beta)",
-    type: "open-source",
-    development: "Pourghannad",
-    technology: ["Vue.js", "Scss"],
-    description: "",
-    createdAt: "2026",
-    link: "https://pourghannad.github.io/5Shape",
-    images: ["./img/5shape-1.png"],
-  },
-  {
-    name: "se3 (Beta)",
-    type: "website",
-    development: "Pourghannad",
-    technology: ["VanillaJs", "PHP", "Ai Code"],
-    description: "",
-    createdAt: "2026",
-    link: "https://se3.ir",
-    images: ["./img/se3-1.png"],
-  },
-  {
-    name: "Budi landing",
-    type: "website",
-    development: "Pourghannad",
-    design: "Hamrahtel team",
-    technology: ["React", "Typescript", "Tailwind"],
-    description: "",
-    createdAt: "2026",
-    link: "https://hamrahtel.com/landing/budi",
-    images: ["./img/budi-1.png"],
-  },
-  {
-    name: "Gold Price",
-    type: "open-source",
-    development: "Pourghannad",
-    technology: ["React", "PHP"],
-    description: "",
-    createdAt: "2026",
-    link: "http://azard.net/g/",
-    images: ["./img/gold-price-1.png"],
-  },
-  {
-    name: "Htmliha",
-    type: "open-source",
-    development: "Pourghannad",
-    technology: ["React", "NextJs", "Tailwind"],
-    description: "",
-    createdAt: "2026",
-    link: "https://htmliha.vercel.app/",
-    images: ["./img/htmliha-1.png"],
-  },
-  {
-    name: "Hamrahtel Incredibles Landing",
-    type: "website",
-    design: "Hamrahtel team",
-    development: "Pourghannad",
-    technology: ["React", "Typescript", "Tailwind"],
-    description: "",
-    createdAt: "2025",
-    link: "https://hamrahtel.com/incredibles",
-    images: ["./img/hamrahtel-incredibles-landing.png"],
-  },
-  {
-    name: "Hamrahtel App Landing",
-    type: "website",
-    design: "Hamrahtel team",
-    development: "Pourghannad",
-    technology: ["React", "Typescript", "Tailwind"],
-    description: "",
-    createdAt: "2025",
-    link: "https://hamrahtel.com/app",
-    images: ["./img/hamrahtel-app-landing.png"],
-  },
-  {
-    name: "gsm.ir backoffice",
-    type: "website",
-    design: "Hamrahtel team",
-    technology: [
-      "React",
-      "Typescript",
-      "React-query",
-      "material-ui",
-      "React-hook-form",
-      "workbox",
-      "jotai",
-      "i18n",
-    ],
-    description: "",
-    createdAt: "2025",
-    memberOfTeam: true,
-    link: "https://gbo.gsm.ir/",
-    images: ["./img/gbo.png"],
-  },
-  {
-    name: "Hamrahtel warehouse",
-    type: "website",
-    design: "Hamrahtel team",
-    technology: [
-      "React",
-      "Typescript",
-      "React-query",
-      "material-ui",
-      "React-hook-form",
-      "workbox",
-      "jotai",
-      "i18n",
-    ],
-    description: "",
-    createdAt: "2025",
-    memberOfTeam: true,
-    link: "https://warehouse.hamrahtel.com/",
-    images: ["./img/hamrahtel-warehouse.png"],
-  },
-  {
-    name: "Hamrahtel backoffice",
-    type: "website",
-    design: "Hamrahtel team",
-    technology: [
-      "React",
-      "Typescript",
-      "React-query",
-      "material-ui",
-      "React-hook-form",
-      "workbox",
-      "graphql",
-      "i18n",
-    ],
-    description: "",
-    createdAt: "2025",
-    memberOfTeam: true,
-    link: "https://admin.hamrahtel.com/",
-    images: ["./img/hamrahtel-admin.png"],
-  },
-  {
-    name: "Hamrahtel pwa",
-    type: "pwa",
-    design: "Hamrahtel team",
-    technology: [
-      "React",
-      "Typescript",
-      "React-query",
-      "Tailwind",
-      "React-hook-form",
-      "workbox",
-      "shadcn",
-      "jotai",
-      "graphql",
-    ],
-    description: "",
-    createdAt: "2025",
-    memberOfTeam: true,
-    link: "https://app.hamrahtel.com/",
-    images: [
-      "./img/hamrahtel-app.png",
-      "./img/hamrahtel-app-2.png",
-      "./img/hamrahtel-app-3.png",
-    ],
-  },
-  {
-    name: "youCube twa",
-    type: "pwa",
-    design: "youCube team",
-    technology: [
-      "React",
-      "Typescript",
-      "React-query",
-      "jotai",
-      "scss-modules",
-      "React-hook-form",
-    ],
-    description: "",
-    createdAt: "2024",
-    memberOfTeam: true,
-    link: "https://youcube.ai/signin",
-    images: ["./img/youcube.png", "./img/youcube2.png"],
-  },
-  {
-    name: "youCube landing",
-    type: "website",
-    design: "Bahar Arsooni",
-    technology: ["React", "scss", "React-helmet", "spline"],
-    description: "",
-    createdAt: "2024",
-    memberOfTeam: true,
-    link: "https://youcube.ai/",
-    images: ["./img/ucube-landing.png"],
-  },
-  {
-    name: "panj.monster Landing",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "css"],
-    description: "",
-    createdAt: "2021",
-    link: "https://pourghannad.github.io/panj.monster/",
-    images: ["./img/panj-monster.png"],
-  },
-  {
-    name: "karaz care",
-    type: "website",
-    design: "karaz team",
-    technology: ["nextjs", "material-ui", "jest", "styled-components"],
-    description: "",
-    createdAt: "2024",
-    memberOfTeam: true,
-    link: "",
-    images: ["./img/karaz-care.png", "./img/karaz-care-2.png"],
-  },
-  {
-    name: "karaz data panel",
-    type: "website",
-    design: "",
-    technology: ["React", "material-ui", "material-React-table"],
-    description: "",
-    createdAt: "2024",
-    link: "",
-    images: [],
-  },
-  {
-    name: "rapidpacecrm panel",
-    type: "website",
-    design: "RTA team",
-    technology: ["React", "i18n", "micro-frontend", "redux-saga", "ant-design"],
-    description: "",
-    memberOfTeam: true,
-    createdAt: "2023",
-    link: "",
-    images: ["./img/urm.png"],
-  },
-  {
-    name: "rapidpacecrm",
-    type: "website",
-    design: "RTA team",
-    technology: ["webflow"],
-    description: "",
-    memberOfTeam: true,
-    createdAt: "2023",
-    link: "https://rapidpacecrm.com",
-    images: ["./img/rapidpace.png"],
-  },
-  {
-    name: "Carriot backoffice",
-    type: "website",
-    design: "Carriot Team",
-    technology: ["React", "Typescript", "nextjs", "material ui", "gRPC"],
-    description: "",
-    memberOfTeam: true,
-    createdAt: "2023",
-    link: "https://panel.carriot.ir/login",
-    images: ["./img/carriot.png"],
-  },
-  {
-    name: "5Page",
-    type: "open-source",
-    design: "pourghannad",
-    development: "pourghannad",
-    technology: ["React", "scss-modules"],
-    description: "",
-    createdAt: "2022",
-    link: "https://pourghannad.github.io/5page/",
-    images: ["./img/5page.png"],
-  },
-  {
-    name: "Sabaidea SSO V2",
-    type: "website",
-    design: "Sabaidea Team",
-    technology: ["React", "Typescript", "i18n"],
-    description: "",
-    memberOfTeam: true,
-    createdAt: "2022",
-    link: "https://www.filimo.com/signin",
-    images: ["./img/sabaidea-sso.png"],
-  },
-  {
-    name: "sc-weather",
-    type: "open-source",
-    design: "pourghannad",
-    development: "pourghannad",
-    technology: ["webpack", "scss", "VanillaJs"],
-    description: "",
-    createdAt: "2021",
-    link: "https://azardnet.github.io/sc-weather/",
-    images: ["./img/sc-weather.png"],
-  },
-  {
-    name: "Aparat2",
-    type: "website",
-    design: "Sabaidea Team",
-    technology: [
-      "React",
-      "Typescript",
-      "i18n",
-      "redux-saga",
-      "React-hook-form",
-      "styled-components",
-    ],
-    description: "",
-    memberOfTeam: true,
-    createdAt: "2021",
-    link: "https://aparat.com",
-    images: ["./img/aparat.png"],
-  },
-  {
-    name: "4896 animated logo",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "css"],
-    description: "",
-    createdAt: "2021",
-    link: "https://azardnet.github.io/4896-home/",
-    images: ["./img/4896.png"],
-  },
-  {
-    name: "Gooya personal website",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "VanillaJs"],
-    description: "",
-    createdAt: "2020",
-    link: "https://pourghannad.github.io/gooyahiphop/",
-    images: ["./img/gooya.png"],
-  },
-  {
-    name: "Hubber dashboard",
-    type: "website",
-    design: "Reza Ghenaat",
-    technology: [
-      "React",
-      "Typescript",
-      "material ui",
-      "i18n",
-      "redux-saga",
-      "formik",
-      "styled-components",
-    ],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2020",
-    link: "",
-    images: ["./img/hubber.png"],
-  },
-  {
-    name: "Address Pwa",
-    type: "pwa",
-    design: "Address team",
-    technology: [
-      "React",
-      "Typescript",
-      "webpack",
-      "scss-modules",
-      "workbox",
-      "mapbox",
-      "cypress",
-    ],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2020",
-    link: "",
-    images: ["./img/address-pwa-1.png"],
-  },
-  {
-    name: "the-gate",
-    type: "pwa",
-    design: "",
-    development: "Pourghannad",
-    technology: [
-      "React",
-      "webpack",
-      "i18n",
-      "material ui",
-      "redux-saga",
-      "scss-modules",
-    ],
-    description: "",
-    createdAt: "2019",
-    link: "",
-    images: ["./img/the-gate.png"],
-  },
-  {
-    name: "Address v2",
-    type: "website",
-    design: "address team",
-    technology: [
-      "React",
-      "Typescript",
-      "redux thunk",
-      "ant-design",
-      "webpack",
-      "scss-modules",
-      "mapbox",
-      "cypress",
-    ],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2019",
-    link: "",
-    images: [
-      "./img/address-v2-1.png",
-      "./img/address-v2-2.png",
-      "./img/address-v2-3.png",
-    ],
-  },
-  {
-    name: "Address Backoffice v2 (Jahan 🌎)",
-    type: "website",
-    design: "",
-    technology: ["React", "Typescript", "leaflet"],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2019",
-    link: "",
-    images: [],
-  },
-  {
-    name: "Address Backoffice",
-    type: "website",
-    design: "",
-    technology: ["React", "Typescript", "ant-design"],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2018",
-    link: "",
-    images: [],
-  },
-  {
-    name: "Address v1",
-    type: "website",
-    design: "address team",
-    technology: ["React", "Typescript", "webpack", "ant-design"],
-    memberOfTeam: true,
-    description: "",
-    createdAt: "2018",
-    link: "",
-    images: ["./img/address-v-1.png"],
-  },
-  {
-    name: "3Mahi",
-    type: "website",
-    design: "Behnam Sobhkhiz",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2018",
-    link: "",
-    images: ["./img/3mahi.png"],
-  },
-  {
-    name: "Gtick",
-    type: "pwa",
-    technology: ["React", "webpack", "leaflet"],
-    design: "Behnam Sobhkhiz",
-    development: "Pourghannad",
-    description: "",
-    createdAt: "2018",
-    link: "",
-    images: ["./img/gtick.png"],
-  },
-  {
-    name: "dopdots",
-    type: "open-source",
-    technology: ["VanillaJs", "canvas"],
-    design: "Pourghannad",
-    development: "Pourghannad",
-    description: "",
-    createdAt: "2018",
-    link: "https://pourghannad.github.io/dopdots/",
-    images: ["./img/dopdots.png"],
-  },
-  {
-    name: "BaninaB website",
-    type: "website",
-    technology: ["React", "webpack"],
-    design: "Pourghannad",
-    development: "Pourghannad",
-    description: "",
-    createdAt: "2017",
-    link: "https://pourghannad.github.io/BaninaB-website/#/fa",
-    images: ["./img/baninab.png"],
-  },
-  {
-    name: "DCMON 2",
-    type: "pwa",
-    technology: ["Angular4", "metronic-theme", "Typescript", "webpack"],
-    design: "baninab team",
-    memberOfTeam: true,
-    development: "baninab team",
-    description: "",
-    createdAt: "2017",
-    link: "",
-    images: [
-      "./img/dcmon-1.png",
-      "./img/dcmon-2.png",
-      "./img/dcmon-3.png",
-      "./img/dcmon-4.png",
-      "./img/dcmon-5.png",
-      "./img/dcmon-6.png",
-    ],
-  },
-  {
-    name: "Baniguard 2",
-    type: "website",
-    technology: ["scss", "Angular 4", "Node.js", "webpack", "Typescript"],
-    design: "",
-    memberOfTeam: true,
-    development: "baninab team",
-    description: "",
-    createdAt: "2017",
-    link: "",
-    images: [],
-  },
-  {
-    name: "DCMON 1",
-    type: "website",
-    technology: ["jQuery", "gulp", "mustache.js"],
-    design: "Pourghannad",
-    memberOfTeam: true,
-    development: "baninab team",
-    description: "",
-    createdAt: "2017",
-    link: "",
-    images: [],
-  },
-  {
-    name: "Baniguard 1",
-    type: "website",
-    technology: ["scss", "AngularJS", "Node.js"],
-    design: "",
-    memberOfTeam: true,
-    development: "baninab team",
+  <main class="bios-shell">
+    <header class="bios-title">MohammadHasan Pourghannad - 1997</header>
+    <section class="bios-panel">
+      <div class="project-pane">
+        <div class="pane-heading">Portfolio Configuration</div>
+        <div id="groups"></div>
+        <div class="project-list" id="projects"></div>
+      </div>
+      <aside class="help-pane">
+        <div class="pane-heading">Item Help</div>
+        <h3 id="help-title"></h3>
+        <p>Press Enter to open project</p>
+        <img id="preview" alt="">
+      </aside>
+    </section>
+    <footer class="bios-footer"><span>↑ ↓ ·　Tab : Select</span></footer>
+  </main>
+  <script>
+    const portfolio = [
+      {
+        name: "SoundCloud Taste Matching",
+        type: "website",
+        development: "Pourghannad",
+        technology: ["VanillaJs", "PHP", "Ai Code"],
+        description: "",
+        createdAt: "2026",
+        link: "https://1i0.ir/s",
+        images: ["./img/sc-tm-1.png"],
+      },
+      {
+        name: "Supermarket (Beta)",
+        type: "website",
+        development: "Pourghannad",
+        technology: ["React", "PHP", "Ai Code"],
+        description: "",
+        createdAt: "2026",
+        link: "https://pourghannad.github.io/supermarket/",
+        images: ["./img/supermarket-1.png"],
+      },
+      {
+        name: "5Shape (Beta)",
+        type: "open-source",
+        development: "Pourghannad",
+        technology: ["Vue.js", "Scss"],
+        description: "",
+        createdAt: "2026",
+        link: "https://pourghannad.github.io/5Shape",
+        images: ["./img/5shape-1.png"],
+      },
+      {
+        name: "se3 (Beta)",
+        type: "website",
+        development: "Pourghannad",
+        technology: ["VanillaJs", "PHP", "Ai Code"],
+        description: "",
+        createdAt: "2026",
+        link: "https://se3.ir",
+        images: ["./img/se3-1.png"],
+      },
+      {
+        name: "Budi landing",
+        type: "website",
+        development: "Pourghannad",
+        design: "Hamrahtel team",
+        technology: ["React", "Typescript", "Tailwind"],
+        description: "",
+        createdAt: "2026",
+        link: "https://hamrahtel.com/landing/budi",
+        images: ["./img/budi-1.png"],
+      },
+      {
+        name: "Gold Price",
+        type: "open-source",
+        development: "Pourghannad",
+        technology: ["React", "PHP"],
+        description: "",
+        createdAt: "2026",
+        link: "http://azard.net/g/",
+        images: ["./img/gold-price-1.png"],
+      },
+      {
+        name: "Htmliha",
+        type: "open-source",
+        development: "Pourghannad",
+        technology: ["React", "NextJs", "Tailwind"],
+        description: "",
+        createdAt: "2026",
+        link: "https://htmliha.vercel.app/",
+        images: ["./img/htmliha-1.png"],
+      },
+      {
+        name: "Hamrahtel Incredibles Landing",
+        type: "website",
+        design: "Hamrahtel team",
+        development: "Pourghannad",
+        technology: ["React", "Typescript", "Tailwind"],
+        description: "",
+        createdAt: "2025",
+        link: "https://hamrahtel.com/incredibles",
+        images: ["./img/hamrahtel-incredibles-landing.png"],
+      },
+      {
+        name: "Hamrahtel App Landing",
+        type: "website",
+        design: "Hamrahtel team",
+        development: "Pourghannad",
+        technology: ["React", "Typescript", "Tailwind"],
+        description: "",
+        createdAt: "2025",
+        link: "https://hamrahtel.com/app",
+        images: ["./img/hamrahtel-app-landing.png"],
+      },
+      {
+        name: "gsm.ir backoffice",
+        type: "website",
+        design: "Hamrahtel team",
+        technology: [
+          "React",
+          "Typescript",
+          "React-query",
+          "material-ui",
+          "React-hook-form",
+          "workbox",
+          "jotai",
+          "i18n",
+        ],
+        description: "",
+        createdAt: "2025",
+        memberOfTeam: true,
+        link: "https://gbo.gsm.ir/",
+        images: ["./img/gbo.png"],
+      },
+      {
+        name: "Hamrahtel warehouse",
+        type: "website",
+        design: "Hamrahtel team",
+        technology: [
+          "React",
+          "Typescript",
+          "React-query",
+          "material-ui",
+          "React-hook-form",
+          "workbox",
+          "jotai",
+          "i18n",
+        ],
+        description: "",
+        createdAt: "2025",
+        memberOfTeam: true,
+        link: "https://warehouse.hamrahtel.com/",
+        images: ["./img/hamrahtel-warehouse.png"],
+      },
+      {
+        name: "Hamrahtel backoffice",
+        type: "website",
+        design: "Hamrahtel team",
+        technology: [
+          "React",
+          "Typescript",
+          "React-query",
+          "material-ui",
+          "React-hook-form",
+          "workbox",
+          "graphql",
+          "i18n",
+        ],
+        description: "",
+        createdAt: "2025",
+        memberOfTeam: true,
+        link: "https://admin.hamrahtel.com/",
+        images: ["./img/hamrahtel-admin.png"],
+      },
+      {
+        name: "Hamrahtel pwa",
+        type: "pwa",
+        design: "Hamrahtel team",
+        technology: [
+          "React",
+          "Typescript",
+          "React-query",
+          "Tailwind",
+          "React-hook-form",
+          "workbox",
+          "shadcn",
+          "jotai",
+          "graphql",
+        ],
+        description: "",
+        createdAt: "2025",
+        memberOfTeam: true,
+        link: "https://app.hamrahtel.com/",
+        images: [
+          "./img/hamrahtel-app.png",
+          "./img/hamrahtel-app-2.png",
+          "./img/hamrahtel-app-3.png",
+        ],
+      },
+      {
+        name: "youCube twa",
+        type: "pwa",
+        design: "youCube team",
+        technology: [
+          "React",
+          "Typescript",
+          "React-query",
+          "jotai",
+          "scss-modules",
+          "React-hook-form",
+        ],
+        description: "",
+        createdAt: "2024",
+        memberOfTeam: true,
+        link: "https://youcube.ai/signin",
+        images: ["./img/youcube.png", "./img/youcube2.png"],
+      },
+      {
+        name: "youCube landing",
+        type: "website",
+        design: "Bahar Arsooni",
+        technology: ["React", "scss", "React-helmet", "spline"],
+        description: "",
+        createdAt: "2024",
+        memberOfTeam: true,
+        link: "https://youcube.ai/",
+        images: ["./img/ucube-landing.png"],
+      },
+      {
+        name: "panj.monster Landing",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "css"],
+        description: "",
+        createdAt: "2021",
+        link: "https://pourghannad.github.io/panj.monster/",
+        images: ["./img/panj-monster.png"],
+      },
+      {
+        name: "karaz care",
+        type: "website",
+        design: "karaz team",
+        technology: ["nextjs", "material-ui", "jest", "styled-components"],
+        description: "",
+        createdAt: "2024",
+        memberOfTeam: true,
+        link: "",
+        images: ["./img/karaz-care.png", "./img/karaz-care-2.png"],
+      },
+      {
+        name: "karaz data panel",
+        type: "website",
+        design: "",
+        technology: ["React", "material-ui", "material-React-table"],
+        description: "",
+        createdAt: "2024",
+        link: "",
+        images: [],
+      },
+      {
+        name: "rapidpacecrm panel",
+        type: "website",
+        design: "RTA team",
+        technology: ["React", "i18n", "micro-frontend", "redux-saga", "ant-design"],
+        description: "",
+        memberOfTeam: true,
+        createdAt: "2023",
+        link: "",
+        images: ["./img/urm.png"],
+      },
+      {
+        name: "rapidpacecrm",
+        type: "website",
+        design: "RTA team",
+        technology: ["webflow"],
+        description: "",
+        memberOfTeam: true,
+        createdAt: "2023",
+        link: "https://rapidpacecrm.com",
+        images: ["./img/rapidpace.png"],
+      },
+      {
+        name: "Carriot backoffice",
+        type: "website",
+        design: "Carriot Team",
+        technology: ["React", "Typescript", "nextjs", "material ui", "gRPC"],
+        description: "",
+        memberOfTeam: true,
+        createdAt: "2023",
+        link: "https://panel.carriot.ir/login",
+        images: ["./img/carriot.png"],
+      },
+      {
+        name: "5Page",
+        type: "open-source",
+        design: "pourghannad",
+        development: "pourghannad",
+        technology: ["React", "scss-modules"],
+        description: "",
+        createdAt: "2022",
+        link: "https://pourghannad.github.io/5page/",
+        images: ["./img/5page.png"],
+      },
+      {
+        name: "Sabaidea SSO V2",
+        type: "website",
+        design: "Sabaidea Team",
+        technology: ["React", "Typescript", "i18n"],
+        description: "",
+        memberOfTeam: true,
+        createdAt: "2022",
+        link: "https://www.filimo.com/signin",
+        images: ["./img/sabaidea-sso.png"],
+      },
+      {
+        name: "sc-weather",
+        type: "open-source",
+        design: "pourghannad",
+        development: "pourghannad",
+        technology: ["webpack", "scss", "VanillaJs"],
+        description: "",
+        createdAt: "2021",
+        link: "https://azardnet.github.io/sc-weather/",
+        images: ["./img/sc-weather.png"],
+      },
+      {
+        name: "Aparat2",
+        type: "website",
+        design: "Sabaidea Team",
+        technology: [
+          "React",
+          "Typescript",
+          "i18n",
+          "redux-saga",
+          "React-hook-form",
+          "styled-components",
+        ],
+        description: "",
+        memberOfTeam: true,
+        createdAt: "2021",
+        link: "https://aparat.com",
+        images: ["./img/aparat.png"],
+      },
+      {
+        name: "4896 animated logo",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "css"],
+        description: "",
+        createdAt: "2021",
+        link: "https://azardnet.github.io/4896-home/",
+        images: ["./img/4896.png"],
+      },
+      {
+        name: "Gooya personal website",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "VanillaJs"],
+        description: "",
+        createdAt: "2020",
+        link: "https://pourghannad.github.io/gooyahiphop/",
+        images: ["./img/gooya.png"],
+      },
+      {
+        name: "Hubber dashboard",
+        type: "website",
+        design: "Reza Ghenaat",
+        technology: [
+          "React",
+          "Typescript",
+          "material ui",
+          "i18n",
+          "redux-saga",
+          "formik",
+          "styled-components",
+        ],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2020",
+        link: "",
+        images: ["./img/hubber.png"],
+      },
+      {
+        name: "Address Pwa",
+        type: "pwa",
+        design: "Address team",
+        technology: [
+          "React",
+          "Typescript",
+          "webpack",
+          "scss-modules",
+          "workbox",
+          "mapbox",
+          "cypress",
+        ],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2020",
+        link: "",
+        images: ["./img/address-pwa-1.png"],
+      },
+      {
+        name: "the-gate",
+        type: "pwa",
+        design: "",
+        development: "Pourghannad",
+        technology: [
+          "React",
+          "webpack",
+          "i18n",
+          "material ui",
+          "redux-saga",
+          "scss-modules",
+        ],
+        description: "",
+        createdAt: "2019",
+        link: "",
+        images: ["./img/the-gate.png"],
+      },
+      {
+        name: "Address v2",
+        type: "website",
+        design: "address team",
+        technology: [
+          "React",
+          "Typescript",
+          "redux thunk",
+          "ant-design",
+          "webpack",
+          "scss-modules",
+          "mapbox",
+          "cypress",
+        ],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2019",
+        link: "",
+        images: [
+          "./img/address-v2-1.png",
+          "./img/address-v2-2.png",
+          "./img/address-v2-3.png",
+        ],
+      },
+      {
+        name: "Address Backoffice v2 (Jahan 🌎)",
+        type: "website",
+        design: "",
+        technology: ["React", "Typescript", "leaflet"],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2019",
+        link: "",
+        images: [],
+      },
+      {
+        name: "Address Backoffice",
+        type: "website",
+        design: "",
+        technology: ["React", "Typescript", "ant-design"],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2018",
+        link: "",
+        images: [],
+      },
+      {
+        name: "Address v1",
+        type: "website",
+        design: "address team",
+        technology: ["React", "Typescript", "webpack", "ant-design"],
+        memberOfTeam: true,
+        description: "",
+        createdAt: "2018",
+        link: "",
+        images: ["./img/address-v-1.png"],
+      },
+      {
+        name: "3Mahi",
+        type: "website",
+        design: "Behnam Sobhkhiz",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2018",
+        link: "",
+        images: ["./img/3mahi.png"],
+      },
+      {
+        name: "Gtick",
+        type: "pwa",
+        technology: ["React", "webpack", "leaflet"],
+        design: "Behnam Sobhkhiz",
+        development: "Pourghannad",
+        description: "",
+        createdAt: "2018",
+        link: "",
+        images: ["./img/gtick.png"],
+      },
+      {
+        name: "dopdots",
+        type: "open-source",
+        technology: ["VanillaJs", "canvas"],
+        design: "Pourghannad",
+        development: "Pourghannad",
+        description: "",
+        createdAt: "2018",
+        link: "https://pourghannad.github.io/dopdots/",
+        images: ["./img/dopdots.png"],
+      },
+      {
+        name: "BaninaB website",
+        type: "website",
+        technology: ["React", "webpack"],
+        design: "Pourghannad",
+        development: "Pourghannad",
+        description: "",
+        createdAt: "2017",
+        link: "https://pourghannad.github.io/BaninaB-website/#/fa",
+        images: ["./img/baninab.png"],
+      },
+      {
+        name: "DCMON 2",
+        type: "pwa",
+        technology: ["Angular4", "metronic-theme", "Typescript", "webpack"],
+        design: "baninab team",
+        memberOfTeam: true,
+        development: "baninab team",
+        description: "",
+        createdAt: "2017",
+        link: "",
+        images: [
+          "./img/dcmon-1.png",
+          "./img/dcmon-2.png",
+          "./img/dcmon-3.png",
+          "./img/dcmon-4.png",
+          "./img/dcmon-5.png",
+          "./img/dcmon-6.png",
+        ],
+      },
+      {
+        name: "Baniguard 2",
+        type: "website",
+        technology: ["scss", "Angular 4", "Node.js", "webpack", "Typescript"],
+        design: "",
+        memberOfTeam: true,
+        development: "baninab team",
+        description: "",
+        createdAt: "2017",
+        link: "",
+        images: [],
+      },
+      {
+        name: "DCMON 1",
+        type: "website",
+        technology: ["jQuery", "gulp", "mustache.js"],
+        design: "Pourghannad",
+        memberOfTeam: true,
+        development: "baninab team",
+        description: "",
+        createdAt: "2017",
+        link: "",
+        images: [],
+      },
+      {
+        name: "Baniguard 1",
+        type: "website",
+        technology: ["scss", "AngularJS", "Node.js"],
+        design: "",
+        memberOfTeam: true,
+        development: "baninab team",
 
-    description: "",
-    createdAt: "2017",
-    link: "",
-    images: [],
-  },
-  {
-    name: "afzir customers panel",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["Wordpress", "Php", "React", "Mysql"],
-    description: "wordpress plugin for admin dashboard",
-    createdAt: "2017",
-    link: "",
-    images: [],
-  },
-  {
-    name: "entertainment database",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["Wordpress"],
-    description: "",
-    createdAt: "2017",
-    link: "",
-    images: ["./img/entertainment-database.jpg"],
-  },
-  {
-    name: "unknown v2",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["Wordpress"],
-    description: "free wordpress template",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/unknown-v2.jpg", "./img/unknown-v2-1.png"],
-  },
-  {
-    name: "food-center",
-    type: "website",
-    design: "Cretively Team",
-    development: "Pourghannad",
-    technology: ["Wordpress", "Woocommerce"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: [
-      "./img/food-center-1.png",
-      "./img/food-center-2.png",
-      "./img/food-center-3.png",
-      "./img/food-center-4.png",
-      "./img/food-center-5.png",
-    ],
-  },
-  {
-    name: "Cretively",
-    type: "website",
-    design: "Cretively Team",
-    development: "Pourghannad",
-    technology: ["Wordpress", "Woocommerce"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/cretively.jpg"],
-  },
-  {
-    name: "HiMusic",
-    type: "website",
-    design: "Honargaran Farda",
-    development: "Pourghannad",
-    technology: ["Wordpress"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/himusic-1.png", "./img/himusic-2.png"],
-  },
-  {
-    name: "tolidat melli",
-    type: "website",
-    design: "ivahid",
-    development: "Pourghannad",
-    memberOfTeam: true,
-    technology: ["html", "css", "VanillaJs"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/tolidat-melli.jpg"],
-  },
-  {
-    name: "sama",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "css", "VanillaJs"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/sama.jpg"],
-  },
-  {
-    name: "oudlajan",
-    type: "website",
-    design: "ivahid",
-    development: "Pourghannad",
-    technology: ["Wordpress", "Woocommerce"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/oudlajan.jpg"],
-  },
-  {
-    name: "mehrnegar",
-    type: "website",
-    design: "alireza arvin",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/mehrnegar-1.jpg"],
-  },
-  {
-    name: "design team 90theme v2",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "css", "Jquery"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: [],
-  },
-  {
-    name: "iranian bank logo",
-    type: "open-source",
-    design: "",
-    development: "Pourghannad",
-    description: "iranian bank logo with svg and css animation",
-    createdAt: "2016",
-    link: "https://pourghannad.github.io/iranian-bank-logo/",
-    images: ["./img/iranian-bank-logo-1.png"],
-  },
-  {
-    name: "bazitak.ir",
-    type: "website",
-    design: "dornaweb",
-    development: "Pourghannad",
-    technology: ["WordPress", "Jquery"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/bazitak-1.jpg"],
-  },
-  {
-    name: "90theme V2",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/90theme-v2-1.png", "./img/90theme-v2-2.png"],
-  },
-  {
-    name: "enviar",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["mihalism", "css", "VanillaJs"],
-    description: "free mihalism template",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/enviar-1.png", "./img/enviar-2.png"],
-  },
-  {
-    name: "design team 90theme",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html", "css", "jquery"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/design-90theme-1-1.png", "./img/design-90theme-1-2.png"],
-  },
-  {
-    name: "tanaz",
-    type: "website",
-    design: "Pourghannad",
-    development: "alireza arvin",
-    technology: ["just design"],
-    description: "free wordpress template",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/tanaz.png"],
-  },
-  {
-    name: "ircardshop",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["freer"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/ircardshop.png"],
-  },
-  {
-    name: "perspolis fan",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/perspolis-fan.png"],
-  },
-  {
-    name: "khat video",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
+        description: "",
+        createdAt: "2017",
+        link: "",
+        images: [],
+      },
+      {
+        name: "afzir customers panel",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["Wordpress", "Php", "React", "Mysql"],
+        description: "wordpress plugin for admin dashboard",
+        createdAt: "2017",
+        link: "",
+        images: [],
+      },
+      {
+        name: "entertainment database",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["Wordpress"],
+        description: "",
+        createdAt: "2017",
+        link: "",
+        images: ["./img/entertainment-database.jpg"],
+      },
+      {
+        name: "unknown v2",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["Wordpress"],
+        description: "free wordpress template",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/unknown-v2.jpg", "./img/unknown-v2-1.png"],
+      },
+      {
+        name: "food-center",
+        type: "website",
+        design: "Cretively Team",
+        development: "Pourghannad",
+        technology: ["Wordpress", "Woocommerce"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: [
+          "./img/food-center-1.png",
+          "./img/food-center-2.png",
+          "./img/food-center-3.png",
+          "./img/food-center-4.png",
+          "./img/food-center-5.png",
+        ],
+      },
+      {
+        name: "Cretively",
+        type: "website",
+        design: "Cretively Team",
+        development: "Pourghannad",
+        technology: ["Wordpress", "Woocommerce"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/cretively.jpg"],
+      },
+      {
+        name: "HiMusic",
+        type: "website",
+        design: "Honargaran Farda",
+        development: "Pourghannad",
+        technology: ["Wordpress"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/himusic-1.png", "./img/himusic-2.png"],
+      },
+      {
+        name: "tolidat melli",
+        type: "website",
+        design: "ivahid",
+        development: "Pourghannad",
+        memberOfTeam: true,
+        technology: ["html", "css", "VanillaJs"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/tolidat-melli.jpg"],
+      },
+      {
+        name: "sama",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "css", "VanillaJs"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/sama.jpg"],
+      },
+      {
+        name: "oudlajan",
+        type: "website",
+        design: "ivahid",
+        development: "Pourghannad",
+        technology: ["Wordpress", "Woocommerce"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/oudlajan.jpg"],
+      },
+      {
+        name: "mehrnegar",
+        type: "website",
+        design: "alireza arvin",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/mehrnegar-1.jpg"],
+      },
+      {
+        name: "design team 90theme v2",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "css", "Jquery"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: [],
+      },
+      {
+        name: "iranian bank logo",
+        type: "open-source",
+        design: "",
+        development: "Pourghannad",
+        description: "iranian bank logo with svg and css animation",
+        createdAt: "2016",
+        link: "https://pourghannad.github.io/iranian-bank-logo/",
+        images: ["./img/iranian-bank-logo-1.png"],
+      },
+      {
+        name: "bazitak.ir",
+        type: "website",
+        design: "dornaweb",
+        development: "Pourghannad",
+        technology: ["WordPress", "Jquery"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/bazitak-1.jpg"],
+      },
+      {
+        name: "90theme V2",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/90theme-v2-1.png", "./img/90theme-v2-2.png"],
+      },
+      {
+        name: "enviar",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["mihalism", "css", "VanillaJs"],
+        description: "free mihalism template",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/enviar-1.png", "./img/enviar-2.png"],
+      },
+      {
+        name: "design team 90theme",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html", "css", "jquery"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/design-90theme-1-1.png", "./img/design-90theme-1-2.png"],
+      },
+      {
+        name: "tanaz",
+        type: "website",
+        design: "Pourghannad",
+        development: "alireza arvin",
+        technology: ["just design"],
+        description: "free wordpress template",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/tanaz.png"],
+      },
+      {
+        name: "ircardshop",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["freer"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/ircardshop.png"],
+      },
+      {
+        name: "perspolis fan",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/perspolis-fan.png"],
+      },
+      {
+        name: "khat video",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
 
-    description: "",
-    createdAt: "2016",
-    link: "",
-    images: ["./img/khatvideo.png"],
-  },
-  {
-    name: "90theme 2.1",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/90theme2.1-1.png"],
-  },
-  {
-    name: "nardeban bandegi",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/bandegi.png"],
-  },
-  {
-    name: "90theme upload center",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["kleeja"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/up-90theme-1.png"],
-  },
-  {
-    name: "8data",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["html", "whmcs"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/8data.png"],
-  },
-  {
-    name: "bag iran",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/bag-iran-1.gif"],
-  },
-  {
-    name: "luxpen",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/luxpen-1.gif"],
-  },
-  {
-    name: "appleir",
-    type: "website",
-    design: "Apple iran",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/appleir.png"],
-  },
-  {
-    name: "giyahan daroee",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/daroo-1.png"],
-  },
-  {
-    name: "xscript",
-    type: "website",
-    design: "Pourghannad",
-    development: "",
-    technology: ["just design"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/xscript.jpg"],
-  },
-  {
-    name: "tarahanweb",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/tarahanweb-2.png", "./img/tarahanweb-1.png"],
-  },
-  {
-    name: "20script upload center",
-    type: "website",
-    design: "ivahid",
-    development: "Pourghannad",
-    technology: ["kleeja"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/20script-upload.png"],
-  },
-  {
-    name: "learnspot",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/learnspot.gif"],
-  },
-  {
-    name: "uploadbit",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["mihalism"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/uploadbit.png"],
-  },
-  {
-    name: "diri",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/diri.gif"],
-  },
-  {
-    name: "khatblog",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/khatblog.png"],
-  },
-  {
-    name: "modemardan",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/modemardan.gif"],
-  },
-  {
-    name: "iran news",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/iran-news.png"],
-  },
-  {
-    name: "cloudha",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./cloudha.gif"],
-  },
-  {
-    name: "unknown v1",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/unkown-v1-1.png"],
-  },
-  {
-    name: "bsi",
-    type: "website",
-    design: "Pourghannad",
-    development: "",
-    memberOfTeam: true,
-    technology: [""],
-    description: "website sketch for old platform",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/bsi-1.png", "./img/bsi-2.png", "./img/bsi-3.png"],
-  },
-  {
-    name: "Chemizo",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/chemizo-1.png"],
-  },
-  {
-    name: "avawebgostar",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/ava-1.gif"],
-  },
-  {
-    name: "corederoma",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/corederoma.jpg", "./img/corederoma-1.png"],
-  },
-  {
-    name: "iranvpn",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/iranvpn.jpg"],
-  },
-  {
-    name: "MMMusic",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/M2Music-1.jpg", "./img/M2Music-2.png"],
-  },
-  {
-    name: "20script froum",
-    type: "website",
-    design: "ivahid",
-    development: "Pourghannad",
-    technology: ["vbulletin"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/20script-forum.png"],
-  },
-  {
-    name: "loxit",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["wordpress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/loxit-1.png"],
-  },
-  {
-    name: "80200",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/80200.jpg"],
-  },
-  {
-    name: "skimoo",
-    type: "website",
-    design: "ivahid",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2015",
-    link: "",
-    images: ["./img/skimoo.png", "./img/skimoo-1.png"],
-  },
-  {
-    name: "tamin",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/tamin.png"],
-  },
-  {
-    name: "Pourghannad.ir-v1",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/pourghannad-ir-v1.png"],
-  },
-  {
-    name: "Kharid konam",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/kharidkonam.jpg"],
-  },
-  {
-    name: "ArkaNet",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/arkanet.gif"],
-  },
-  {
-    name: "MihanIT",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/mihanit.gif"],
-  },
-  {
-    name: "WNovin",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/wnovin.gif"],
-  },
-  {
-    name: "5host",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/5host.gif"],
-  },
-  {
-    name: "data98",
-    type: "website",
-    design: "amir designer",
-    development: "Pourghannad",
-    technology: ["html", "whmcs"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/data98.png"],
-  },
-  {
-    name: "niazmandiha",
-    type: "website",
-    design: "Pourghannad",
-    development: "",
-    technology: ["Wordpress"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/niazmandia.png"],
-  },
-  {
-    name: "unity",
-    type: "website",
-    design: "alireza arvin",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/unity.jpg"],
-  },
-  {
-    name: "roid",
-    type: "website",
-    design: "alireza arvin",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/roid.png"],
-  },
-  {
-    name: "codespace",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/code-space.gif"],
-  },
-  {
-    name: "isolate",
-    type: "website",
-    design: "alireza arvin",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/isolate.png"],
-  },
-  {
-    name: "filmS",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/filmS.png"],
-  },
+        description: "",
+        createdAt: "2016",
+        link: "",
+        images: ["./img/khatvideo.png"],
+      },
+      {
+        name: "90theme 2.1",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/90theme2.1-1.png"],
+      },
+      {
+        name: "nardeban bandegi",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/bandegi.png"],
+      },
+      {
+        name: "90theme upload center",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["kleeja"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/up-90theme-1.png"],
+      },
+      {
+        name: "8data",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["html", "whmcs"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/8data.png"],
+      },
+      {
+        name: "bag iran",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/bag-iran-1.gif"],
+      },
+      {
+        name: "luxpen",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/luxpen-1.gif"],
+      },
+      {
+        name: "appleir",
+        type: "website",
+        design: "Apple iran",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/appleir.png"],
+      },
+      {
+        name: "giyahan daroee",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/daroo-1.png"],
+      },
+      {
+        name: "xscript",
+        type: "website",
+        design: "Pourghannad",
+        development: "",
+        technology: ["just design"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/xscript.jpg"],
+      },
+      {
+        name: "tarahanweb",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/tarahanweb-2.png", "./img/tarahanweb-1.png"],
+      },
+      {
+        name: "20script upload center",
+        type: "website",
+        design: "ivahid",
+        development: "Pourghannad",
+        technology: ["kleeja"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/20script-upload.png"],
+      },
+      {
+        name: "learnspot",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/learnspot.gif"],
+      },
+      {
+        name: "uploadbit",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["mihalism"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/uploadbit.png"],
+      },
+      {
+        name: "diri",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/diri.gif"],
+      },
+      {
+        name: "khatblog",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/khatblog.png"],
+      },
+      {
+        name: "modemardan",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/modemardan.gif"],
+      },
+      {
+        name: "iran news",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/iran-news.png"],
+      },
+      {
+        name: "cloudha",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./cloudha.gif"],
+      },
+      {
+        name: "unknown v1",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/unkown-v1-1.png"],
+      },
+      {
+        name: "bsi",
+        type: "website",
+        design: "Pourghannad",
+        development: "",
+        memberOfTeam: true,
+        technology: [""],
+        description: "website sketch for old platform",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/bsi-1.png", "./img/bsi-2.png", "./img/bsi-3.png"],
+      },
+      {
+        name: "Chemizo",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/chemizo-1.png"],
+      },
+      {
+        name: "avawebgostar",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/ava-1.gif"],
+      },
+      {
+        name: "corederoma",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/corederoma.jpg", "./img/corederoma-1.png"],
+      },
+      {
+        name: "iranvpn",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/iranvpn.jpg"],
+      },
+      {
+        name: "MMMusic",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/M2Music-1.jpg", "./img/M2Music-2.png"],
+      },
+      {
+        name: "20script froum",
+        type: "website",
+        design: "ivahid",
+        development: "Pourghannad",
+        technology: ["vbulletin"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/20script-forum.png"],
+      },
+      {
+        name: "loxit",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["wordpress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/loxit-1.png"],
+      },
+      {
+        name: "80200",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/80200.jpg"],
+      },
+      {
+        name: "skimoo",
+        type: "website",
+        design: "ivahid",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2015",
+        link: "",
+        images: ["./img/skimoo.png", "./img/skimoo-1.png"],
+      },
+      {
+        name: "tamin",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/tamin.png"],
+      },
+      {
+        name: "Pourghannad.ir-v1",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/pourghannad-ir-v1.png"],
+      },
+      {
+        name: "Kharid konam",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/kharidkonam.jpg"],
+      },
+      {
+        name: "ArkaNet",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/arkanet.gif"],
+      },
+      {
+        name: "MihanIT",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/mihanit.gif"],
+      },
+      {
+        name: "WNovin",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/wnovin.gif"],
+      },
+      {
+        name: "5host",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/5host.gif"],
+      },
+      {
+        name: "data98",
+        type: "website",
+        design: "amir designer",
+        development: "Pourghannad",
+        technology: ["html", "whmcs"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/data98.png"],
+      },
+      {
+        name: "niazmandiha",
+        type: "website",
+        design: "Pourghannad",
+        development: "",
+        technology: ["Wordpress"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/niazmandia.png"],
+      },
+      {
+        name: "unity",
+        type: "website",
+        design: "alireza arvin",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/unity.jpg"],
+      },
+      {
+        name: "roid",
+        type: "website",
+        design: "alireza arvin",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/roid.png"],
+      },
+      {
+        name: "codespace",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/code-space.gif"],
+      },
+      {
+        name: "isolate",
+        type: "website",
+        design: "alireza arvin",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/isolate.png"],
+      },
+      {
+        name: "filmS",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/filmS.png"],
+      },
 
-  {
-    name: "4color",
-    type: "website",
-    design: "",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "free wordpress template",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/4color.png"],
-  },
-  {
-    name: "Orpf landing",
-    type: "website",
-    design: "Erfan bagheri",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/orpf.png"],
-  },
-  {
-    name: "Gembox",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["html"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/gembox.png"],
-  },
-  {
-    name: "90theme 1.2",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/90theme-v1.2-2.png", "./img/90theme-v1.2-1.png"],
-  },
-  {
-    name: "zhost",
-    type: "gif",
-    design: "Pourghannad",
-    development: "",
-    technology: ["gif-banner"],
-    description: "",
-    createdAt: "2014",
-    link: "",
-    images: ["./img/zhost.gif"],
-  },
-  {
-    name: "90theme-version-1",
-    type: "website",
-    design: "Pourghannad",
-    development: "Pourghannad",
-    technology: ["WordPress"],
-    description: "",
-    createdAt: "2013",
-    link: "",
-    images: [],
-  },
-];
+      {
+        name: "4color",
+        type: "website",
+        design: "",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "free wordpress template",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/4color.png"],
+      },
+      {
+        name: "Orpf landing",
+        type: "website",
+        design: "Erfan bagheri",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/orpf.png"],
+      },
+      {
+        name: "Gembox",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["html"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/gembox.png"],
+      },
+      {
+        name: "90theme 1.2",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/90theme-v1.2-2.png", "./img/90theme-v1.2-1.png"],
+      },
+      {
+        name: "zhost",
+        type: "gif",
+        design: "Pourghannad",
+        development: "",
+        technology: ["gif-banner"],
+        description: "",
+        createdAt: "2014",
+        link: "",
+        images: ["./img/zhost.gif"],
+      },
+      {
+        name: "90theme-version-1",
+        type: "website",
+        design: "Pourghannad",
+        development: "Pourghannad",
+        technology: ["WordPress"],
+        description: "",
+        createdAt: "2013",
+        link: "",
+        images: [],
+      },
+    ];
 
-const groups=[['Featured Projects','all'],['Websites','website'],['Progressive Web Apps','pwa'],['Open Source','open-source']];let group='all',selected=-1,items=[];
-const $=s=>document.querySelector(s);
-function render(){items=group==='all'?portfolio:portfolio.filter(p=>p.type===group);selected=Math.min(selected,items.length-1);$('#groups').innerHTML=groups.map(([label,filter])=>`<button class="menu-item ${group===filter?'selected':''}" data-group="${filter}"><span>▶</span>${label}<b>${group===filter?'[Selected]':''}</b></button>`).join('');$('#projects').innerHTML=items.map((p,i)=>`<button class="project-row ${i===selected?'selected':''}" data-index="${i}"><span>◆ ${p.name}</span><em>${p.createdAt}</em></button>`).join('');const p=items[selected];$('#help-title').textContent=p?.name||'';$('#preview').src=p?.images?.[0]?p.images[0].replace(/^\.\//,'/') : ''; $('#preview').style.display=p?.images?.[0]?'block':'none';document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=b.dataset.group;selected=-1;render()});document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{selected=+b.dataset.index;render()})}
-function focusSelected(){document.querySelector(`[data-index=\"${selected}\"]`)?.focus()}function move(n){if(selected<0)selected=n>0?0:items.length-1;else selected=Math.max(0,Math.min(items.length-1,selected+n));render();const el=document.querySelector(`[data-index=\"${selected}\"]`);el?.scrollIntoView({block:'nearest'});el?.focus()}document.addEventListener('keydown',e=>{if(e.key==='ArrowDown')move(1);if(e.key==='ArrowUp')move(-1);if(e.key==='Enter'&&items[selected]?.link)window.open(items[selected].link,'_blank','noopener,noreferrer');if(e.key==='Escape')location.href='https://pourghannad.ir'});render();
-</script>
-</body></html>
+    const groups = [['Featured Projects', 'all'], ['Websites', 'website'], ['Progressive Web Apps', 'pwa'], ['Open Source', 'open-source']]; let group = 'all', selected = -1, items = [];
+    const $ = s => document.querySelector(s);
+    function render() { items = group === 'all' ? portfolio : portfolio.filter(p => p.type === group); selected = Math.min(selected, items.length - 1); $('#groups').innerHTML = groups.map(([label, filter]) => `<button class="menu-item ${group === filter ? 'selected' : ''}" data-group="${filter}"><span>▶</span>${label}<b>${group === filter ? '[Selected]' : ''}</b></button>`).join(''); $('#projects').innerHTML = items.map((p, i) => `<button class="project-row ${i === selected ? 'selected' : ''}" data-index="${i}"><span>◆ ${p.name}</span><em>${p.createdAt}</em></button>`).join(''); const p = items[selected]; $('#help-title').textContent = p?.name || ''; $('#preview').src = p?.images?.[0] ? p.images[0].replace(/^\.\//, '/') : ''; $('#preview').style.display = p?.images?.[0] ? 'block' : 'none'; document.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { group = b.dataset.group; selected = -1; render() }); document.querySelectorAll('[data-index]').forEach(b => b.onclick = () => { selected = +b.dataset.index; render() }); const preview = $('#preview'); preview.onclick = () => { if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }; preview.tabIndex = p?.images?.[0] ? 0 : -1 }
+    function focusSelected() { const el = document.querySelector(`[data-index=\"${selected}\"]`); if (el) el.focus({ preventScroll: true }) } function keepSelectedVisible(el) { const list = $('#projects'); if (!el || !list) return; requestAnimationFrame(() => { const listRect = list.getBoundingClientRect(); const itemRect = el.getBoundingClientRect(); const listCenter = listRect.top + list.clientHeight / 2; const itemCenter = itemRect.top + itemRect.height / 2; list.scrollTop += itemCenter - listCenter; }); } function move(n) { if (selected < 0) selected = n > 0 ? 0 : items.length - 1; else selected = Math.max(0, Math.min(items.length - 1, selected + n)); render(); const el = document.querySelector(`[data-index=\"${selected}\"]`); keepSelectedVisible(el); el?.focus({ preventScroll: true }) } document.addEventListener('keydown', e => { if (e.key === 'ArrowDown') move(1); if (e.key === 'ArrowUp') move(-1); if (e.key === 'Enter') { const p = items[selected]; if (p?.link) window.open(p.link, '_blank', 'noopener,noreferrer'); else if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }; if (e.key === 'Escape') location.href = 'https://pourghannad.ir' }); render();
+  </script>
+</body>
+
+</html>

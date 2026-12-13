@@ -183,6 +183,24 @@
       padding: 0 12px
     }
 
+    .help-technology {
+      padding: 0 12px;
+      color: var(--bios-yellow);
+      font-size: clamp(13px, 2vw, 16px)
+    }
+
+    .mobile-open-project {
+      display: none;
+      font: inherit;
+      color: var(--bios-yellow);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      text-decoration: underline;
+      cursor: pointer
+    }
+
     .help-pane h3 {
       color: var(--bios-white);
       font-size: clamp(16px, 2.5vw, 20px)
@@ -228,6 +246,9 @@
     }
 
     @media(max-width:700px) {
+      .desktop-open-project-hint { display: none }
+      .mobile-open-project { display: inline }
+
       .bios-shell {
         width: min(90vw, 540px, calc(100vw - 16px));
         height: min(calc(100dvh - 24px), 760px);
@@ -341,7 +362,8 @@
       </div>
       <aside class="help-pane">
         <h3 id="help-title"></h3>
-        <p>Press Enter to open project</p>
+        <p id="help-technology" class="help-technology"></p>
+        <p id="open-project-hint"><span class="desktop-open-project-hint">Press Enter to open project</span><button id="mobile-open-project" class="mobile-open-project" type="button">click here to open project</button></p>
         <img id="preview" alt="">
       </aside>
     </section>
@@ -1679,7 +1701,30 @@
     const groups = [['All Projects', 'all'], ['Websites', 'website'], ['Progressive Web Apps', 'pwa'], ['Open Source', 'open-source']]; let group = 'all', selected = 0, items = [];
     const $ = s => document.querySelector(s);
     function openProject(p) { if (p?.link) window.open(p.link, '_blank', 'noopener,noreferrer'); else if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }
-    function render() { items = group === 'all' ? portfolio : portfolio.filter(p => p.type === group); selected = Math.max(0, Math.min(selected, items.length - 1)); $('#groups').innerHTML = groups.map(([label, filter]) => `<button class="menu-item ${group === filter ? 'selected' : ''}" data-group="${filter}"><span>▶</span>${label}<b>${group === filter ? '[Selected]' : ''}</b></button>`).join(''); $('#projects').innerHTML = items.map((p, i) => `<button class="project-row ${i === selected ? 'selected' : ''}" data-index="${i}"><span>◆ ${p.name}</span><em>${p.createdAt}</em></button>`).join(''); const p = items[selected]; $('#help-title').textContent = p?.name || ''; $('#preview').src = p?.images?.[0] ? p.images[0].replace(/^\.\//, '/') : ''; $('#preview').style.display = p?.images?.[0] ? 'block' : 'none'; document.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { group = b.dataset.group; selected = 0; render() }); document.querySelectorAll('[data-index]').forEach(b => { b.onclick = () => { selected = +b.dataset.index; render() }; b.ondblclick = () => { if (+b.dataset.index === selected) openProject(items[selected]) } }); const preview = $('#preview'); preview.onclick = () => { if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }; preview.tabIndex = p?.images?.[0] ? 0 : -1 }
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
+    }
+    function render() {
+      items = group === 'all' ? portfolio : portfolio.filter(p => p.type === group);
+      selected = Math.max(0, Math.min(selected, items.length - 1));
+      $('#groups').innerHTML = groups.map(([label, filter]) => `<button class="menu-item ${group === filter ? 'selected' : ''}" data-group="${filter}"><span>▶</span>${escapeHtml(label)}<b>${group === filter ? '[Selected]' : ''}</b></button>`).join('');
+      $('#projects').innerHTML = items.map((p, i) => `<button class="project-row ${i === selected ? 'selected' : ''}" data-index="${i}"><span>◆ ${escapeHtml(p.name)}</span><em>${escapeHtml(p.createdAt)}</em></button>`).join('');
+      const p = items[selected];
+      $('#help-title').textContent = p?.name || '';
+      $('#help-technology').textContent = p?.technology?.length ? p.technology.join(' · ') : '';
+      $('#open-project-hint').hidden = !(p?.link || p?.images?.[0]);
+      $('#preview').src = p?.images?.[0] ? p.images[0].replace(/^\.\//, '/') : '';
+      $('#preview').style.display = p?.images?.[0] ? 'block' : 'none';
+      document.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { group = b.dataset.group; selected = 0; render() });
+      document.querySelectorAll('[data-index]').forEach(b => {
+        b.onclick = () => { selected = +b.dataset.index; render() };
+        b.ondblclick = () => { if (+b.dataset.index === selected) openProject(items[selected]) };
+      });
+      const preview = $('#preview');
+      preview.onclick = () => { if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') };
+      preview.tabIndex = p?.images?.[0] ? 0 : -1;
+    }
+    $('#mobile-open-project').onclick = () => openProject(items[selected]);
     function focusSelected() { const el = document.querySelector(`[data-index=\"${selected}\"]`); if (el) el.focus({ preventScroll: true }) } function keepSelectedVisible(el) { const list = $('#projects'); if (!el || !list) return; requestAnimationFrame(() => { const listRect = list.getBoundingClientRect(); const itemRect = el.getBoundingClientRect(); const listCenter = listRect.top + list.clientHeight / 2; const itemCenter = itemRect.top + itemRect.height / 2; list.scrollTop += itemCenter - listCenter; }); } function move(n) { if (selected < 0) selected = n > 0 ? 0 : items.length - 1; else selected = Math.max(0, Math.min(items.length - 1, selected + n)); render(); const el = document.querySelector(`[data-index=\"${selected}\"]`); keepSelectedVisible(el); el?.focus({ preventScroll: true }) } document.addEventListener('keydown', e => { if (e.key === 'ArrowDown') move(1); if (e.key === 'ArrowUp') move(-1); if (e.key === 'Enter') openProject(items[selected]); if (e.key === 'Escape') location.href = 'https://pourghannad.ir' }); render();
   </script>
 </body>

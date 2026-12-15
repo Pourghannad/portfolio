@@ -93,7 +93,8 @@
     .project-pane {
       border-right: 2px solid var(--bios-white);
       min-height: 0;
-      overflow: hidden
+      overflow: hidden;
+      position: relative
     }
 
     .pane-heading {
@@ -121,7 +122,8 @@
       min-height: 26px;
       line-height: 26px;
       text-align: left;
-      padding: 0 8px;
+      padding-left: 0;
+      padding-right: 8px;
       gap: 8px;
       margin: auto;
       font-size: clamp(14px, 2.5vw, 20px)
@@ -153,7 +155,63 @@
       margin-top: 8px;
       padding: 6px 4px;
       overflow-y: auto;
-      max-height: calc(100% - 142px)
+      max-height: calc(100% - 120px)
+    }
+
+    .project-scrollbar {
+      display: none;
+      position: absolute;
+      right: 0;
+      width: 12px;
+      flex-direction: column;
+      background: var(--bios-blue);
+      border-left: 1px solid var(--bios-white);
+      z-index: 1
+    }
+
+    .project-scroll-button {
+      flex: 0 0 12px;
+      width: 100%;
+      height: 12px;
+      padding: 0;
+      border: 0;
+      color: var(--bios-white);
+      background: var(--bios-blue);
+      font: 10px/12px Arial, sans-serif;
+      cursor: pointer
+    }
+
+    .project-scroll-track {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0
+    }
+
+    .project-scroll-thumb {
+      position: absolute;
+      top: 20px;
+      right: 1px;
+      left: 1px;
+      background: #c0c0c0;
+      border: 1px solid var(--bios-white);
+      box-shadow: inset 1px 1px #dfdfdf, inset -1px -1px #808080;
+      cursor: grab;
+      touch-action: none
+    }
+
+    @media(min-width:701px) {
+      .project-list {
+        padding-right: 16px;
+        scrollbar-width: none
+      }
+
+      .project-list::-webkit-scrollbar {
+        display: none
+      }
+
+      .project-scrollbar:not([hidden]) {
+        display: flex
+      }
     }
 
     .project-row {
@@ -213,7 +271,7 @@
     .help-pane img {
       display: block;
       width: calc(100% - 24px);
-      max-height: 120px;
+      max-height: 150px;
       object-fit: cover;
       margin: 18px 12px;
       border: 2px solid var(--bios-white);
@@ -359,6 +417,13 @@
         <div class="project-pane">
         <div id="groups"></div>
         <div class="project-list" id="projects"></div>
+        <div class="project-scrollbar" id="project-scrollbar" hidden>
+          <button class="project-scroll-button" id="scroll-up" type="button" aria-label="Scroll projects up">▲</button>
+          <div class="project-scroll-track" id="project-scroll-track">
+            <div class="project-scroll-thumb" id="project-scroll-thumb" role="scrollbar" aria-label="Project list" aria-controls="projects" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" tabindex="0"></div>
+          </div>
+          <button class="project-scroll-button" id="scroll-down" type="button" aria-label="Scroll projects down">▼</button>
+        </div>
       </div>
       <aside class="help-pane">
         <h3 id="help-title"></h3>
@@ -1701,6 +1766,62 @@
     const groups = [['All Projects', 'all'], ['Websites', 'website'], ['Progressive Web Apps', 'pwa'], ['Open Source', 'open-source']]; let group = 'all', selected = 0, items = [];
     const $ = s => document.querySelector(s);
     function openProject(p) { if (p?.link) window.open(p.link, '_blank', 'noopener,noreferrer'); else if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') }
+    const projectList = $('#projects');
+    const projectScrollbar = $('#project-scrollbar');
+    const projectScrollTrack = $('#project-scroll-track');
+    const projectScrollThumb = $('#project-scroll-thumb');
+    function updateProjectScrollbar() {
+      const maxScroll = projectList.scrollHeight - projectList.clientHeight;
+      const isVisible = window.matchMedia('(min-width: 701px)').matches && maxScroll > 0;
+      projectScrollbar.hidden = !isVisible;
+      if (!isVisible) return;
+      projectScrollbar.style.top = `${projectList.offsetTop + projectList.clientTop}px`;
+      projectScrollbar.style.height = `${projectList.clientHeight}px`;
+      const trackHeight = projectScrollTrack.clientHeight;
+      const usableHeight = Math.max(0, trackHeight - 40);
+      const thumbHeight = Math.min(usableHeight, Math.max(84, usableHeight * projectList.clientHeight / projectList.scrollHeight));
+      const thumbRange = Math.max(0, usableHeight - thumbHeight);
+      projectScrollThumb.style.height = `${thumbHeight}px`;
+      projectScrollThumb.style.transform = `translateY(${maxScroll ? thumbRange * projectList.scrollTop / maxScroll : 0}px)`;
+      projectScrollThumb.setAttribute('aria-valuemax', String(maxScroll));
+      projectScrollThumb.setAttribute('aria-valuenow', String(Math.round(projectList.scrollTop)));
+    }
+    projectList.addEventListener('scroll', updateProjectScrollbar);
+    window.addEventListener('resize', updateProjectScrollbar);
+    $('#scroll-up').onclick = () => projectList.scrollBy({ top: -26, behavior: 'smooth' });
+    $('#scroll-down').onclick = () => projectList.scrollBy({ top: 26, behavior: 'smooth' });
+    projectScrollTrack.onclick = event => {
+      if (event.target === projectScrollThumb) return;
+      const thumbTop = projectScrollThumb.getBoundingClientRect().top;
+      projectList.scrollBy({ top: event.clientY < thumbTop ? -projectList.clientHeight : projectList.clientHeight, behavior: 'smooth' });
+    };
+    let pointerStartY = 0;
+    let scrollStart = 0;
+    projectScrollThumb.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      projectScrollThumb.setPointerCapture(event.pointerId);
+      pointerStartY = event.clientY;
+      scrollStart = projectList.scrollTop;
+    });
+    projectScrollThumb.addEventListener('pointermove', event => {
+      if (!projectScrollThumb.hasPointerCapture(event.pointerId)) return;
+      const trackRange = Math.max(1, projectScrollTrack.clientHeight - 40 - projectScrollThumb.offsetHeight);
+      const scrollRange = projectList.scrollHeight - projectList.clientHeight;
+      projectList.scrollTop = scrollStart + (event.clientY - pointerStartY) * scrollRange / trackRange;
+    });
+    projectScrollThumb.addEventListener('keydown', event => {
+      const keyScroll = {
+        ArrowDown: 26,
+        ArrowUp: -26,
+        PageDown: projectList.clientHeight,
+        PageUp: -projectList.clientHeight,
+        Home: -projectList.scrollTop,
+        End: projectList.scrollHeight - projectList.scrollTop,
+      };
+      if (!(event.key in keyScroll)) return;
+      event.preventDefault();
+      projectList.scrollBy({ top: keyScroll[event.key], behavior: 'smooth' });
+    });
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[character]);
     }
@@ -1723,6 +1844,7 @@
       const preview = $('#preview');
       preview.onclick = () => { if (p?.images?.[0]) window.open(p.images[0].replace(/^\.\//, '/'), '_blank', 'noopener,noreferrer') };
       preview.tabIndex = p?.images?.[0] ? 0 : -1;
+      requestAnimationFrame(updateProjectScrollbar);
     }
     $('#mobile-open-project').onclick = () => openProject(items[selected]);
     function focusSelected() { const el = document.querySelector(`[data-index=\"${selected}\"]`); if (el) el.focus({ preventScroll: true }) } function keepSelectedVisible(el) { const list = $('#projects'); if (!el || !list) return; requestAnimationFrame(() => { const listRect = list.getBoundingClientRect(); const itemRect = el.getBoundingClientRect(); const listCenter = listRect.top + list.clientHeight / 2; const itemCenter = itemRect.top + itemRect.height / 2; list.scrollTop += itemCenter - listCenter; }); } function move(n) { if (selected < 0) selected = n > 0 ? 0 : items.length - 1; else selected = Math.max(0, Math.min(items.length - 1, selected + n)); render(); const el = document.querySelector(`[data-index=\"${selected}\"]`); keepSelectedVisible(el); el?.focus({ preventScroll: true }) } document.addEventListener('keydown', e => { if (e.key === 'ArrowDown') move(1); if (e.key === 'ArrowUp') move(-1); if (e.key === 'Enter') openProject(items[selected]); if (e.key === 'Escape') location.href = 'https://pourghannad.ir' }); render();
